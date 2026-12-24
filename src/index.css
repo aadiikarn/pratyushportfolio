@@ -459,3 +459,34 @@ header nav {
     transition-duration: .01ms !important;
   }
 }
+/* TABLET ONLY: hero text left, photo right */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #home {
+    padding-top: 110px; /* badge was overlapping the logo */
+  }
+
+  #home > div:nth-of-type(3) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 24px;
+    padding-inline: 32px;
+  }
+
+  #home > div:nth-of-type(3) > div:nth-child(2) {
+    order: 0;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  #home .liquid-glass.glass-reflection {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  #home h1 {
+    font-size: 2.75rem;
+  }
+}

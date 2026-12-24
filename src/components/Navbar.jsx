@@ -87,9 +87,10 @@ export default function Navbar() {
   const [active, setActive] = useState('Home')
   const [scrolled, setScrolled] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
-  // click ke baad scroll khatam hone tak highlight beech ke sections par na koode
+  // keeps the highlight from jumping between sections while a click scroll runs
   const scrollLock = useRef(false)
   const lockTimer = useRef(null)
+  const scrollTimer = useRef(null)
 
   const releaseLockAfter = ms => {
     clearTimeout(lockTimer.current)
@@ -148,6 +149,7 @@ export default function Navbar() {
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('resize', updateActiveSection)
       clearTimeout(lockTimer.current)
+      clearTimeout(scrollTimer.current)
     }
   }, [])
 
@@ -156,6 +158,27 @@ export default function Navbar() {
     releaseLockAfter(1000)
     setActive(name)
     setMoreOpen(false)
+  }
+
+  // mobile More menu: close the menu first, then scroll to the section
+  const handleMoreNavigation = (event, item) => {
+    event.preventDefault()
+    handleNavigation(item.name)
+
+    clearTimeout(scrollTimer.current)
+    scrollTimer.current = setTimeout(() => {
+      const section = document.querySelector(item.href)
+      if (!section) {
+        console.warn(`Section ${item.href} not found`)
+        return
+      }
+
+      scrollLock.current = true
+      releaseLockAfter(1000)
+
+      const top = section.getBoundingClientRect().top + window.scrollY - 16
+      window.scrollTo({ top, behavior: 'smooth' })
+    }, 350)
   }
 
   const moreActive = moreItems.some(item => item.name === active)
@@ -172,7 +195,7 @@ export default function Navbar() {
         }`}
       >
         <div className="flex-1 min-w-0 flex justify-start">
-          {/* Desktop logo (scroll par hide hota hai) */}
+          {/* Desktop logo (hides on scroll) */}
           <AnimatePresence>
             {!scrolled && (
               <motion.a
@@ -265,7 +288,7 @@ export default function Navbar() {
           )}
         </AnimatePresence>
 
-        {/* Ek hi liquid glass dock jo upar ki taraf extend hota hai */}
+        {/* Single liquid glass dock that extends upwards */}
         <div className="relative max-w-[390px] mx-auto overflow-hidden p-2 rounded-[34px] border border-white/[0.18] bg-gradient-to-br from-white/[0.14] via-[#171A14]/85 to-white/[0.08] backdrop-blur-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.25),inset_0_-1px_1px_rgba(255,255,255,0.08)] pointer-events-auto">
           <AnimatePresence initial={false}>
             {moreOpen && (
@@ -286,7 +309,7 @@ export default function Navbar() {
                       <motion.a
                         key={item.name}
                         href={item.href}
-                        onClick={() => handleNavigation(item.name)}
+                        onClick={event => handleMoreNavigation(event, item)}
                         initial={{ opacity: 0, y: 14 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.05 * index }}
