@@ -1,0 +1,39 @@
+/* TYPOGRAPHY: Space Grotesk (headings) + DM Sans (text) - desktop aur mobile dono */
+:root {
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+/* body paragraphs */
+#root, #root p, #root input, #root textarea { font-family: var(--font-body); }
+#root p { font-weight: 400; }
+
+/* hero name */
+#root .mhero-title { font-family: var(--font-heading); font-weight: 700; }
+
+/* section headings and card / project titles */
+#root h1:not(.mhero-title),
+#root h2,
+#root h3,
+#root h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+/* navigation */
+#root header a, #root header button, #root header span {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* buttons */
+#root .lime-glass, #root .glass-button, #root .mhero-actions a, #root form button {
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+/* tags and badges */
+#root .section-label, #root span.rounded-full, #root .mhero-scroll {
+  font-family: var(--font-body);
+  font-weight: 500;
+}

@@ -1,0 +1,418 @@
+/* MOBILE DESIGN - sirf 768px se neeche */
+
+@media (max-width: 767px) {
+
+  /* GENERAL SECTIONS */
+  #about, #expertise, #work, #experience, #education, #resume, #contact {
+    padding: 64px 20px;
+  }
+
+  #about h2, #expertise h2, #work h2, #experience h2, #education h2, #resume h2 {
+    font-size: 2.5rem;
+    line-height: 1.08;
+  }
+
+  /* HERO */
+  #home {
+    min-height: 0;
+    padding: 76px 0 36px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  #home > div:nth-of-type(3) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-inline: 20px;
+  }
+
+  #home > div:nth-of-type(3) > div:nth-child(2) {
+    order: -1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  #home .liquid-glass.glass-reflection {
+    width: 152px;
+    height: 152px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    border-radius: 50%;
+    padding: 4px;
+    overflow: hidden;
+    border: 2px solid #c9ff5c;
+    box-shadow: 0 0 28px rgba(201, 255, 92, 0.18);
+  }
+
+  #home .liquid-glass.glass-reflection > div {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Face zoom: photo badalne par scale / translate adjust karo */
+  #home .liquid-glass img {
+    object-fit: cover;
+    object-position: center top;
+    scale: 2.4;
+    transform-origin: 52% 60%;
+    translate: 0 -10%;
+  }
+
+  #home .rounded-full.mb-7 {
+    margin-bottom: 4px;
+  }
+
+  #home h1 {
+    font-size: clamp(2.15rem, 10vw, 2.8rem);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    text-align: center;
+  }
+
+  #home h1 + div {
+    min-height: 42px;
+    margin-top: 8px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  #home h1 + div h2 {
+    font-size: 15px;
+  }
+
+  #home p {
+    max-width: 300px;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  #home p + div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  #home p + div a {
+    min-height: 46px;
+    justify-content: center;
+    padding: 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* SWIPE CARDS: About, Expertise, Projects */
+  #about .grid:last-child, #expertise .grid, #work .grid {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    margin-inline: -20px;
+    padding: 8px 20px 16px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  #about .grid:last-child::-webkit-scrollbar,
+  #expertise .grid::-webkit-scrollbar,
+  #work .grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  #about .grid:last-child > *, #expertise .grid > *, #work .grid > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+
+  #about .mb-14 { margin-bottom: 28px; }
+  #about .grid:first-of-type { gap: 28px; }
+  #about .grid:last-child { margin-top: 40px; }
+
+  #expertise .mb-16, #work .mb-16 { margin-bottom: 24px; }
+  #expertise .grid > * { min-height: 250px; }
+  #expertise .grid .mt-24 { margin-top: 44px; }
+
+  #work article { border-radius: 24px; }
+  #work article > div:first-child { height: 200px; }
+
+  /* EXPERIENCE */
+  #experience .mb-20 { margin-bottom: 32px; }
+  #experience article { padding-left: 30px; }
+  #experience article > div:first-child { left: 3px; }
+  #experience .bg-gradient-to-b { left: 11px; }
+  #experience article .liquid-glass { padding: 20px; }
+  #experience article .liquid-glass > div:first-child { display: none; }
+  #experience article .grid { gap: 18px; }
+
+  #experience article .grid > div:first-child {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  #experience article .grid > div:first-child > div:first-child > span { display: none; }
+
+  #experience article .grid > div:first-child p {
+    margin-top: 0;
+    font-size: 14px;
+    color: #c4f56a;
+  }
+
+  #experience h3 { font-size: 1.35rem; }
+
+  /* EDUCATION */
+  #education .grid { gap: 12px; }
+  #education .grid > div { min-height: 0; padding: 20px; }
+  #education .grid .mt-8 { margin-top: 18px; }
+  #education .grid .mt-auto { margin-top: 18px; padding-top: 14px; }
+  #education .grid > div > span:last-child { display: none; }
+
+  /* RESUME */
+  #resume .rounded-\[28px\] { padding: 20px; border-radius: 22px; }
+  #resume a[download] { width: 100%; justify-content: center; }
+
+  /* CONTACT */
+  #contact .mb-20 { margin-bottom: 40px; }
+  #contact h1 { font-size: clamp(2.75rem, 14vw, 4rem); }
+  #contact .mb-12 { margin-bottom: 28px; }
+  #contact .mt-28 { margin-top: 48px; }
+  #contact .liquid-glass { padding: 20px; border-radius: 24px; }
+  #contact input, #contact textarea { font-size: 16px; }
+
+  /* FOOTER */
+  #root { padding-bottom: 0; }
+
+  footer {
+    border-radius: 32px 32px 0 0;
+    text-align: center;
+  }
+
+  footer > div:nth-child(2) {
+    padding: 48px 20px calc(112px + env(safe-area-inset-bottom));
+  }
+
+  footer > div:nth-child(2) > div:first-child {
+    gap: 36px;
+    padding-bottom: 36px;
+  }
+
+  footer .mb-7 { justify-content: center; margin-bottom: 16px; }
+  footer p.max-w-sm { margin-inline: auto; }
+  footer .mt-9 { justify-content: center; margin-top: 16px; }
+
+  footer > div:nth-child(2) > div:first-child > div:nth-child(2) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  footer .grid .grid.gap-x-5 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  footer .grid.gap-x-5 a {
+    margin-left: 0;
+    padding: 9px 16px;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  footer .flex-wrap.gap-3 { justify-content: center; }
+
+  footer > div:nth-child(2) > div:last-child {
+    align-items: center;
+    gap: 14px;
+  }
+}
+
+/* CHHOTE PHONES */
+@media (max-width: 380px) {
+  #home { padding-top: 64px; }
+  #home .liquid-glass.glass-reflection { width: 136px; height: 136px; }
+  #home h1 { font-size: 2.1rem; }
+  #home p + div a { font-size: 12px; }
+}
+
+/* SWIPE CARDS: Experience, Education, Resume (mobile only) */
+@media (max-width: 767px) {
+  #experience .space-y-7,
+  #education .grid,
+  #resume .grid.grid-cols-1 {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    margin-inline: -20px;
+    padding: 8px 20px 16px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  #experience .space-y-7 > *,
+  #education .grid > *,
+  #resume .grid.grid-cols-1 > * {
+    flex: 0 0 84%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Experience: swipe view me timeline line aur dot ki zaroorat nahi */
+  #experience .space-y-7 > article { margin: 0; padding-left: 0; }
+  #experience article > div:first-child,
+  #experience .bg-gradient-to-b { display: none; }
+  #experience article .liquid-glass { height: 100%; }
+
+  /* Resume: cards ek barabar height ke, lamba content card ke andar scroll hoga */
+  #resume .grid.grid-cols-1 > * {
+    height: 440px;
+    overflow-y: auto;
+  }
+
+  /* Project ka type label arrow button ke upar na chadhe */
+  #work article .left-6.top-6 { right: 76px; }
+  #work article .left-6.top-6 span {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 14px;
+    line-height: 1.6;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* BOUNCY SWIPE (mobile only) */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+
+  /* dabane par halka sa dab kar spring ke saath wapas aaye */
+  #about .grid:last-child > *, #expertise .grid > *, #work .grid > *,
+  #experience .space-y-7 > *, #education .grid > *, #resume .grid.grid-cols-1 > * {
+    transition: scale 0.45s cubic-bezier(0.34, 1.8, 0.64, 1);
+  }
+
+  #about .grid:last-child > *:active, #expertise .grid > *:active, #work .grid > *:active,
+  #experience .space-y-7 > *:active, #education .grid > *:active, #resume .grid.grid-cols-1 > *:active {
+    scale: 0.96;
+  }
+
+  /* swipe karte waqt beech wala card uchhal kar bada ho */
+  @supports (animation-timeline: view()) {
+    #about .grid:last-child > *, #expertise .grid > *, #work .grid > *,
+    #experience .space-y-7 > *, #education .grid > *, #resume .grid.grid-cols-1 > * {
+      animation: swipe-bounce linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes swipe-bounce {
+  0%, 100% {
+    scale: 0.84;
+    translate: 0 22px;
+    animation-timing-function: cubic-bezier(0.34, 1.7, 0.64, 1);
+  }
+  42%, 58% {
+    scale: 1;
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.36, 0, 0.66, -0.56);
+  }
+}
+
+/* BOUNCE EFFECT: poora mobile UI */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+
+  /* "clip" zaroori hai, "hidden" par scroll animation nahi chalti */
+  section, footer { overflow: clip; }
+
+  /* har button aur link dabane par bounce */
+  #root a, #root button { transition: scale 0.45s cubic-bezier(0.34, 1.9, 0.64, 1), color 0.3s, background-color 0.3s; }
+  #root a:active, #root button:active { scale: 0.92; }
+
+  /* page khulte hi hero ek ek karke uchhal kar aaye */
+  #home > div:nth-of-type(3) > div:nth-child(2),
+  #home .rounded-full.mb-7,
+  #home h1,
+  #home h1 + div,
+  #home p,
+  #home p + div {
+    animation: hero-pop 0.8s cubic-bezier(0.34, 1.7, 0.64, 1) backwards;
+  }
+  #home .rounded-full.mb-7 { animation-delay: 0.08s; }
+  #home h1 { animation-delay: 0.16s; }
+  #home h1 + div { animation-delay: 0.24s; }
+  #home p { animation-delay: 0.32s; }
+  #home p + div { animation-delay: 0.4s; }
+
+  /* scroll karne par baaki sections bounce ke saath aayein */
+  @supports (animation-timeline: view()) {
+    section:not(#home) h2,
+    section:not(#home) .section-label,
+    #about .grid:first-of-type p,
+    #about .grid:last-child,
+    #expertise .grid,
+    #work .grid,
+    #experience .space-y-7,
+    #education .grid,
+    #resume .grid.grid-cols-1,
+    #contact h1,
+    #contact h3,
+    #contact form > *,
+    footer > div:nth-child(2) > div > div {
+      animation: scroll-bounce cubic-bezier(0.34, 1.7, 0.64, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes hero-pop {
+  from { translate: 0 40px; scale: 0.8; }
+  to { translate: 0 0; scale: 1; }
+}
+
+@keyframes scroll-bounce {
+  from { translate: 0 56px; scale: 0.9; }
+  to { translate: 0 0; scale: 1; }
+}
+
+/* COMPACT FOOTER (mobile only) */
+@media (max-width: 767px) {
+  footer { border-radius: 24px 24px 0 0; }
+  footer > div:nth-child(2) { padding: 28px 20px calc(96px + env(safe-area-inset-bottom)); }
+  footer > div:nth-child(2) > div:first-child { gap: 20px; padding-bottom: 20px; }
+  footer > div:nth-child(2) > div > div { animation: none; }
+
+  /* naam aur intro */
+  footer .mb-7 { gap: 10px; margin-bottom: 8px; }
+  footer .mb-7 .w-11 { width: 34px; height: 34px; font-size: 12px; }
+  footer .mb-7 .text-2xl { font-size: 17px; }
+  footer p.max-w-sm { max-width: 290px; font-size: 12px; line-height: 1.6; }
+  footer .mt-9 { display: none; }
+
+  /* links: 4 column grid */
+  footer > div:nth-child(2) > div:first-child > div:nth-child(2) { gap: 18px; }
+  footer p.mb-7 { margin-bottom: 10px; }
+  footer .grid .grid.gap-x-5 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  footer .grid.gap-x-5 a { padding: 6px 0; font-size: 11px; }
+
+  /* social icons */
+  footer .flex-wrap.gap-3 { gap: 8px; }
+  footer .flex-wrap.gap-3 a { width: 38px; height: 38px; }
+
+  /* neeche ka hissa */
+  footer > div:nth-child(2) > div:last-child { gap: 12px; padding-top: 16px; }
+  footer > div:nth-child(2) > div:last-child > p { font-size: 9px; }
+  footer > div:nth-child(2) > div:last-child > p:nth-of-type(2) { display: none; }
+}
